@@ -1,0 +1,64 @@
+{
+  "name": "dsh-works-tote",
+  "version": "0.1.0",
+  "private": true,
+  "description": "作品手提袋：把做好的作品自由分装进一只只纸袋，背包常驻右侧栏，点“弹出大面板”进入可拖拽摆位的作品陈列室。",
+  "homepage": "https://github.com/shiliman/dsh-works-tote#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shiliman/dsh-works-tote.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shiliman/dsh-works-tote/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "works",
+    "tote",
+    "bookmarks",
+    "showcase"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "package.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check lib/tote-store.js",
+    "test": "node --test test/host.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.4",
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

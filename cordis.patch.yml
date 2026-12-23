@@ -1,0 +1,6 @@
+# dsh-works-tote：作品手提袋。
+# 右侧栏背包与可弹出的大面板由 client.js 注册；本机存取接口与助手工具在 index.js。
+- insert:
+    - id: dsh-works-tote
+      name: dsh-works-tote
+      config: {}
